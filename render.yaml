@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: intervivew-api
+    runtime: python
+    rootDir: apps/api
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: intervivew-db
+          property: connectionString
+      - key: CORS_ORIGINS
+        value: https://REPLACE-WITH-VERCEL-DOMAIN
+databases:
+  - name: intervivew-db
+    databaseName: intervivew
+    user: intervivew
